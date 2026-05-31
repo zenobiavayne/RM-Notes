@@ -125,6 +125,11 @@
           <span class="tool-icon">📨</span>
           <span class="tool-label">Consult Letter</span>
         </button>
+
+        <button class="tool-btn" onclick="navigateTo('screen-discharge-summary')">
+          <span class="tool-icon">📄</span>
+          <span class="tool-label">Discharge Summary</span>
+        </button>
       </div>
     </main>
 
@@ -3487,6 +3492,191 @@ With warm regards,</textarea>
   <button class="copy-btn" onclick="copyConsultLetter()">
     Copy Letter to Clipboard
   </button>
+</main>
+
+<!-- DISCHARGE SUMMARY (from midwifery care) -->
+<main id="screen-discharge-summary" class="screen">
+  <h2 class="screen-title">Discharge Summary</h2>
+
+  <!-- ===== OPENING ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Opening</h3>
+
+    <div class="field-row">
+      <label class="field-label">Mother's Name</label>
+      <input class="field-input" type="text" id="ds-mother-name" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Parity</label>
+      <select class="field-select" id="ds-parity">
+        <option value="">-- Select --</option>
+        <option>multiparous</option>
+        <option>primiparous</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ===== INFANT DEMOGRAPHICS ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Infant Demographics</h3>
+
+    <div class="field-row">
+      <label class="field-label">Infant Name</label>
+      <input class="field-input" type="text" id="ds-infant-name" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">ULI</label>
+      <input class="field-input" type="text" id="ds-uli" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Date of Birth</label>
+      <input class="field-input" type="text" id="ds-dob"  />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Time of Birth</label>
+      <input class="field-input" type="text" id="ds-tob" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Type of Birth</label>
+      <input class="field-input" type="text" id="ds-birth-type" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Gestational Age at Birth</label>
+      <input class="field-input" type="text" id="ds-ga" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Biological Sex</label>
+      <input class="field-input" type="text" id="ds-sex" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Birth Weight</label>
+      <input class="field-input" type="text" id="ds-birth-weight" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Head Circumference</label>
+      <input class="field-input" type="text" id="ds-birth-hc" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Length</label>
+      <input class="field-input" type="text" id="ds-birth-length" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Birth Complications/Concerns</label>
+      <input class="field-input" type="text" id="ds-birth-concerns" />
+    </div>
+  </section>
+
+  <!-- ===== POSTPARTUM CARE ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Postpartum Care</h3>
+
+    <div class="field-row">
+      <label class="field-label">Course Summary</label>
+      <!-- prettier-ignore -->
+      <textarea class="field-textarea" id="ds-pp-summary">Normal postpartum course of care. Denies physical concerns, lochia complete.</textarea>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Maternal Mental Health</label>
+      <input class="field-input" type="text" id="ds-pp-mh"
+        placeholder="e.g. Mood stable, aware of community resources for postpartum mental health" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Contraception</label>
+      <input class="field-input" type="text" id="ds-pp-contraception"
+        placeholder="e.g. Contraception reviewed, client considering family planning options" />
+    </div>
+  </section>
+
+  <!-- ===== NEONATAL CARE ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Neonatal Care</h3>
+
+    <div class="field-row">
+      <label class="field-label">Course Summary</label>
+      <!-- prettier-ignore -->
+      <textarea class="field-textarea" id="ds-neo-summary">Normal neonatal course of care.</textarea>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Current Weight</label>
+      <input class="field-input" type="text" id="ds-neo-weight" placeholder="e.g. 4200g (75 %ile)" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Head Circumference</label>
+      <input class="field-input" type="text" id="ds-neo-hc" placeholder="e.g. 38 cm (64 %ile)" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Length</label>
+      <input class="field-input" type="text" id="ds-neo-length" placeholder="e.g. 58 cm (86 %ile)" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Feeding</label>
+      <select class="field-select" id="ds-neo-feeding">
+        <option value="">-- Select --</option>
+        <option>exclusively breastfed</option>
+        <option>formula fed</option>
+        <option>combo feeding</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Metabolic Screening</label>
+      <input class="field-input" type="text" id="ds-neo-metabolic" placeholder="e.g. Normal" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Hearing Screening</label>
+      <input class="field-input" type="text" id="ds-neo-hearing" placeholder="e.g. Pass x2" />
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Concerns on Physical Exam</label>
+      <input class="field-input" type="text" id="ds-neo-concerns" placeholder="e.g. none" />
+    </div>
+  </section>
+
+  <!-- ===== CARE RECOMMENDATIONS ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Care Recommendations at Discharge</h3>
+
+    <div class="field-row">
+      <label class="field-label">Mother</label>
+      <textarea class="field-textarea" id="ds-rec-mother"
+        placeholder="e.g. Counselled re yearly physicals and follow-up with GP"></textarea>
+    </div>
+
+    <div class="field-row">
+      <label class="field-label">Baby</label>
+      <textarea class="field-textarea" id="ds-rec-baby"
+        placeholder="e.g. Routine well infant assessments. Vaccination schedule and immunization teaching done."></textarea>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section class="note-section">
+    <h3 class="section-title">Closing</h3>
+    <!-- prettier-ignore -->
+    <textarea class="field-textarea" id="ds-closing">It has been a privilege to be involved in the care of this pleasant mother-infant pair. Please feel free to contact me if you require further information or documentation and I would be happy to discuss.</textarea>
+  </section>
+
+  <!-- Copy + Clear buttons added with the JavaScript in the next step -->
+
 </main>
 
     <!-- Links to our JavaScript file - always at bottom of body -->
