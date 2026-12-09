@@ -1564,5 +1564,114 @@ function clearConsultLetter() {
   }
 }
 
+// ===== DISCHARGE SUMMARY (from midwifery care) =====
+
+// copyDischargeSummary() - reads every ds- field and assembles the
+// discharge-from-care letter, then copies it to the clipboard
+function copyDischargeSummary() {
+  // Same helper as the other notes: read a field by id, and if it's
+  // empty return "___" so gaps are visible rather than blank
+  function val(id, fallback = "___") {
+    const el = document.getElementById(id);
+    if (!el) return fallback;
+    return el.value.trim() || fallback;
+  }
+
+  // The whole letter as one template literal. ${val("id")} drops each
+  // field's value in place. Line breaks here become line breaks in the output.
+  const letter = `I am writing to inform you that our mutual client, ${val("ds-mother-name")} and her baby have been discharged from midwifery care. Below is a summary of the care provided so far to this pleasant ${val("ds-parity")} client and her infant.
+
+DISCHARGE SUMMARY
+
+PREGNANCY AND BIRTH DETAILS
+Infant Demographics:
+Name: ${val("ds-infant-name")}
+ULI: ${val("ds-uli")}
+Date of Birth: ${val("ds-dob")}
+Time of Birth: ${val("ds-tob")}
+Type of Birth: ${val("ds-birth-type")}
+Gestational Age at Birth: ${val("ds-ga")}
+Biological Sex: ${val("ds-sex")}
+Birth Weight: ${val("ds-birth-weight")}
+HC: ${val("ds-birth-hc")}
+L: ${val("ds-birth-length")}
+Birth complications/Concerns: ${val("ds-birth-concerns")}
+
+POSTPARTUM CARE:
+${val("ds-pp-summary")}
+Maternal Mental Health: ${val("ds-pp-mh")}
+Contraception: ${val("ds-pp-contraception")}
+
+NEONATAL CARE:
+${val("ds-neo-summary")}
+Current Weight: ${val("ds-neo-weight")}
+Head Circumference: ${val("ds-neo-hc")}
+Length: ${val("ds-neo-length")}
+Feeding: ${val("ds-neo-feeding")}
+Metabolic Screening: ${val("ds-neo-metabolic")}
+Hearing Screening: ${val("ds-neo-hearing")}
+Concerns on physical exam: ${val("ds-neo-concerns")}
+
+Care Recommendations at time of Discharge:
+Mother: ${val("ds-rec-mother")}
+Baby: ${val("ds-rec-baby")}
+
+${val("ds-closing")}`;
+
+  navigator.clipboard
+    .writeText(letter)
+    .then(() => {
+      const copyBtn = document.querySelector("#screen-discharge-summary .copy-btn");
+      copyBtn.textContent = "Copied! ✓";
+      copyBtn.classList.add("copied");
+      setTimeout(() => {
+        copyBtn.textContent = "Copy Summary to Clipboard";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    })
+    .catch(() => {
+      alert("Copy failed - please try again");
+    });
+}
+
+// clearDischargeSummary() - two-tap clear (tap once to arm, tap again to confirm)
+let clearDischargeSummaryPending = false;
+
+function clearDischargeSummary() {
+  const btn = document.getElementById("discharge-summary-clear-btn");
+
+  if (!clearDischargeSummaryPending) {
+    // First tap: arm it and turn the button red for 3 seconds
+    clearDischargeSummaryPending = true;
+    btn.textContent = "Confirm Clear?";
+    btn.classList.add("confirming");
+
+    setTimeout(() => {
+      if (clearDischargeSummaryPending) {
+        clearDischargeSummaryPending = false;
+        btn.textContent = "Clear All";
+        btn.classList.remove("confirming");
+      }
+    }, 3000);
+  } else {
+    // Second tap: actually clear
+    clearDischargeSummaryPending = false;
+
+    const inputs = document.querySelectorAll("#screen-discharge-summary .field-input");
+    inputs.forEach((input) => (input.value = ""));
+
+    const selects = document.querySelectorAll("#screen-discharge-summary .field-select");
+    selects.forEach((select) => (select.selectedIndex = 0));
+
+    // Textareas reset to their ORIGINAL text, not blank — so the pre-filled
+    // "normal course" wording comes back ready for the next client
+    const textareas = document.querySelectorAll("#screen-discharge-summary .field-textarea");
+    textareas.forEach((textarea) => (textarea.value = textarea.defaultValue));
+
+    btn.textContent = "Clear All";
+    btn.classList.remove("confirming");
+  }
+}
+
 // Run disclaimer check when page loads
 window.addEventListener("load", checkDisclaimer);
